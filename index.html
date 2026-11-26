@@ -90,11 +90,10 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 h1{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:.22em;font-size:clamp(68px,10.5vw,156px);line-height:.86;letter-spacing:-.055em;font-weight:700}
 h1 .l1{display:block;position:relative;width:fit-content;padding:0 .04em .16em 0;margin-bottom:-.16em;
   background:linear-gradient(180deg,var(--ink) 0 42%,#7dd3fc 48%,var(--a) 50%,#7dd3fc 52%,var(--ink) 58% 100%) 0 100%/100% 320% no-repeat;
-  -webkit-background-clip:text;background-clip:text;color:transparent;
-  animation:scan 1.6s cubic-bezier(.45,0,.2,1) .4s both}
-h1 .l1::after{content:"";position:absolute;left:-2%;right:-2%;height:2px;top:0;background:var(--a);box-shadow:0 0 14px 2px var(--a);opacity:0;pointer-events:none;animation:scanline 1.6s cubic-bezier(.45,0,.2,1) .4s both}
-h1 .l1:hover{animation:scan 1.2s cubic-bezier(.45,0,.2,1) both}
-h1 .l1:hover::after{animation:scanline 1.2s cubic-bezier(.45,0,.2,1) both}
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+h1 .l1::after{content:"";position:absolute;left:-2%;right:-2%;height:2px;top:0;background:var(--a);box-shadow:0 0 14px 2px var(--a);opacity:0;pointer-events:none}
+h1 .l1.scanning{animation:scan 1.3s cubic-bezier(.45,0,.2,1) both}
+h1 .l1.scanning::after{animation:scanline 1.3s cubic-bezier(.45,0,.2,1) both}
 @keyframes scan{from{background-position:0 100%}to{background-position:0 0}}
 @keyframes scanline{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
 h1 .l2{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink);font-weight:500;letter-spacing:-.04em}
@@ -479,6 +478,13 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   },{passive:true});
   document.addEventListener('pointerover',e=>{ ring.classList.toggle('hot',!!e.target.closest('a,button')); });
 }
+
+/* ── title scan: on load, then on every hover/tap ── */
+const nameEl=$('h1 .l1');
+function scan(){ if(reduce) return; nameEl.classList.remove('scanning'); void nameEl.offsetWidth; nameEl.classList.add('scanning'); }
+nameEl.addEventListener('pointerenter',scan);
+nameEl.addEventListener('animationend',e=>{ if(e.animationName==='scan') nameEl.classList.remove('scanning'); });
+setTimeout(scan,400);
 
 applyLang();
 buildRun();
