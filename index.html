@@ -90,11 +90,6 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 h1{font-size:clamp(60px,8vw,118px);line-height:.86;letter-spacing:-.055em;font-weight:700}
 h1 .l1{display:block;position:relative;width:fit-content}
 h1 .l2{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink);font-weight:500;letter-spacing:-.04em;margin-top:.06em}
-.glitch::before,.glitch::after{content:attr(data-text);position:absolute;inset:0;opacity:0;pointer-events:none}
-.glitch::before{color:var(--a);transform:translate(-4px,0);clip-path:inset(0 0 55% 0)}
-.glitch::after{color:#ff5d8f;transform:translate(4px,0);clip-path:inset(55% 0 0 0)}
-.glitch:hover::before,.glitch:hover::after{opacity:.85;animation:gl .45s steps(2) infinite}
-@keyframes gl{0%{transform:translate(-4px,1px)}50%{transform:translate(3px,-2px)}100%{transform:translate(-2px,2px)}}
 .lede{max-width:34em;margin-top:clamp(24px,4vh,40px);font-size:clamp(19px,1.7vw,23px);line-height:1.5;color:#c3cfe0}
 .lede strong{color:var(--ink);font-weight:600}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
@@ -205,7 +200,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 <header class="hero" id="top">
   <div class="wrap">
     <div>
-      <h1><span class="l1 glitch" data-text="Greg's">Greg's</span><span class="l2" data-i="h1b">software lab</span></h1>
+      <h1><span class="l1">Greg's</span><span class="l2" data-i="h1b">software lab</span></h1>
       <p class="lede" data-i="lede" data-html="1"></p>
       <div class="hero-cta">
         <a class="btn pri" href="#work" data-i="cta1">Browse the work</a>
