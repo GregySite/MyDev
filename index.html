@@ -88,7 +88,15 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .hero{padding:clamp(48px,9vh,110px) 0 clamp(56px,9vh,100px)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(32px,5vw,72px);align-items:center}
 h1{font-size:clamp(60px,8vw,118px);line-height:.86;letter-spacing:-.055em;font-weight:700}
-h1 .l1{display:block;position:relative;width:fit-content}
+h1 .l1{display:block;position:relative;width:fit-content;padding:0 .04em .16em 0;margin-bottom:-.16em;
+  background:linear-gradient(180deg,var(--ink) 0 42%,#7dd3fc 48%,var(--a) 50%,#7dd3fc 52%,var(--ink) 58% 100%) 0 100%/100% 320% no-repeat;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:scan 1.6s cubic-bezier(.45,0,.2,1) .4s both}
+h1 .l1::after{content:"";position:absolute;left:-2%;right:-2%;height:2px;top:0;background:var(--a);box-shadow:0 0 14px 2px var(--a);opacity:0;pointer-events:none;animation:scanline 1.6s cubic-bezier(.45,0,.2,1) .4s both}
+h1 .l1:hover{animation:scan 1.2s cubic-bezier(.45,0,.2,1) both}
+h1 .l1:hover::after{animation:scanline 1.2s cubic-bezier(.45,0,.2,1) both}
+@keyframes scan{from{background-position:0 100%}to{background-position:0 0}}
+@keyframes scanline{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
 h1 .l2{display:block;color:transparent;-webkit-text-stroke:1.5px var(--ink);font-weight:500;letter-spacing:-.04em;margin-top:.06em}
 .lede{max-width:34em;margin-top:clamp(24px,4vh,40px);font-size:clamp(19px,1.7vw,23px);line-height:1.5;color:#c3cfe0}
 .lede strong{color:var(--ink);font-weight:600}
@@ -235,7 +243,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <h2 data-i="c_h">Hiring for QA automation? Let's talk.</h2>
+    <h2 data-i="c_h">Got a project or a team in mind? Say hello.</h2>
     <a class="mail" href="mailto:gregory.uzan@gmail.com">gregory.uzan@gmail.com</a>
   </div>
 </section>
@@ -353,13 +361,13 @@ const T = {
   lede:'<strong>Senior QA automation engineer.</strong> I spend my days breaking software so it holds up, and my evenings building my own.',
   cta1:'Browse the work',cta2:'Get in touch',s1:'years in QA',s2:'projects built',s3:'live on the web',
   work_h:'Selected work',work_p:'Things I built because I wanted them to exist. Every card opens the project.',
-  all:'All',c_h:"Hiring for QA automation? Let's talk.",foot:'Designed and built by hand, one HTML file.',
+  all:'All',c_h:"Got a project or a team in mind? Say hello.",foot:'Designed and built by hand, one HTML file.',
   priv:'Private tool',src:'Source code',live:'Live'},
  fr:{nav_work:'Projets',nav_contact:'Contact',h1b:'laboratoire',
   lede:"<strong>Ingénieur QA automation senior.</strong> La journée, je casse des logiciels pour qu'ils tiennent. Le soir, je construis les miens.",
   cta1:'Voir les projets',cta2:'Me contacter',s1:"ans en QA",s2:'projets créés',s3:'en ligne',
   work_h:'Projets choisis',work_p:"Des choses que j'ai construites parce que je voulais qu'elles existent. Chaque carte ouvre le projet.",
-  all:'Tous',c_h:"Vous recrutez en QA automation ? Parlons-en.",foot:'Conçu et codé à la main, un seul fichier HTML.',
+  all:'Tous',c_h:"Un projet ou une équipe en tête ? Écrivez-moi.",foot:'Conçu et codé à la main, un seul fichier HTML.',
   priv:'Outil privé',src:'Code source',live:'En ligne'}
 };
 
